@@ -39,5 +39,3 @@ curl 'http://127.0.0.1:8000/rank?player_id=alice'
 **Protocol:** gRPC/HTTP2 with Protocol Buffers. **Baseline:** REST/JSON over HTTP/1.1. gRPC defines methods using `leaderboard.proto`, uses a 250 ms per-call deadline, and retries transient failures. Repeated score submissions reuse the same ID to avoid applying an operation twice. Compare latency and serialized message sizes using the generated CSV.
 
 **Scope:** Only the *service interface* is implemented. A Python dictionary replaces PostgreSQL + Kafka + Redis for a simple local comparison. Rankings are sorted in memory; this is **not** a production system for 10 million players, and the benchmark **does not prove** 5,000 writes/s, 2,000 reads/s or p99 under 50 ms at the required load. The included `results.csv` is a local example run; repeat the benchmark on your own machine.
-
-**Note:** The original SIS #2 screenshot says **Java**. Obtain instructor approval to submit this Python implementation. It also assumes gRPC was the protocol selected in SIS #1.
