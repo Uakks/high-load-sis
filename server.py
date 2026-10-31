@@ -1,5 +1,6 @@
 """Small gRPC leaderboard and REST/JSON baseline; run: python server.py."""
 import json
+import random
 from concurrent import futures
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock, Thread
@@ -105,6 +106,14 @@ class RestHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    rng = random.Random(42)
+
+    for i in range(1, 1001):
+        player_id = f"player{i}"
+        scores[player_id] = rng.randint(0, 10000)
+
+    print(f"Loaded {len(scores)} mock players")
+
     Thread(target=lambda: ThreadingHTTPServer(("127.0.0.1", 8000), RestHandler).serve_forever(),
            daemon=True).start()
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=16))
