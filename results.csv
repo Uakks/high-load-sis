@@ -1,0 +1,7 @@
+protocol,operation,calls,mean_ms,p50_ms,p95_ms,p99_ms,request_body_bytes,response_body_bytes
+gRPC,submit,50,0.266,0.2,0.397,2.426,35,3
+gRPC,top,50,0.301,0.298,0.399,0.534,2,220
+gRPC,rank,50,0.256,0.243,0.344,0.516,15,5
+REST,submit,50,0.63,0.265,0.477,16.958,76,36
+REST,top,50,0.334,0.322,0.426,0.449,0,524
+REST,rank,50,0.309,0.308,0.365,0.388,0,23
