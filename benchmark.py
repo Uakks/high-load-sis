@@ -1,4 +1,5 @@
 """Compare real gRPC calls with REST/JSON; run while server.py is running."""
+import argparse
 import csv
 import json
 import math
@@ -14,7 +15,7 @@ import leaderboard_pb2 as pb
 import leaderboard_pb2_grpc as rpc
 
 URL = "http://127.0.0.1:8000"
-TIMEOUT = 0.25                 # 250 ms timeout per attempt
+TIMEOUT = 1.0                  # 1 second deadline per attempt (includes DB queries)
 RETRIES = 3                   # Includes first attempt
 
 
@@ -93,13 +94,18 @@ def run(stub, protocol, operation, run_id, count=50):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--calls", type=int, default=50)
+    args = parser.parse_args()
+    if args.calls < 1:
+        parser.error("--calls must be positive")
     channel = grpc.insecure_channel("127.0.0.1:50051")
     stub = rpc.LeaderboardStub(channel)
     rows = []
     run_id = uuid.uuid4().hex[:8]  # New IDs each benchmark run; stable across retries.
     for protocol in ("gRPC", "REST"):
         for operation in ("submit", "top", "rank"):
-            rows.append(run(stub, protocol, operation, run_id))
+            rows.append(run(stub, protocol, operation, run_id, count=args.calls))
     headings = ["protocol", "operation", "calls", "mean_ms", "p50_ms", "p95_ms", "p99_ms",
                 "request_body_bytes", "response_body_bytes"]
     with open("results.csv", "w", newline="") as file:
@@ -109,4 +115,4 @@ if __name__ == "__main__":
     print("\t".join(headings))
     for row in rows:
         print("\t".join(map(str, row)))
-    print("\nSaved results.csv (single-client prototype; NOT a 5,000-RPS load test)")
+    print("\nSaved results.csv (sequential requests through PostgreSQL; NOT a 5,000-RPS load test)")

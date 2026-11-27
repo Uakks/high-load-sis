@@ -1,0 +1,57 @@
+services:
+  primary:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: leaderboard
+      POSTGRES_PASSWORD: leaderboard_dev
+      POSTGRES_DB: leaderboard
+      PGDATA: /var/lib/postgresql/data/pgdata
+    command: ["postgres", "-c", "wal_level=replica", "-c", "max_wal_senders=10", "-c", "max_replication_slots=10", "-c", "max_connections=150"]
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - primary_data:/var/lib/postgresql/data
+      - ./scripts/init-replication.sh:/docker-entrypoint-initdb.d/01-init-replication.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leaderboard -d leaderboard"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  replica:
+    image: postgres:17-alpine
+    user: postgres
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+      PGPASSWORD: replica_dev
+    entrypoint: ["/bin/sh", "/replica/start.sh"]
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - replica_data:/var/lib/postgresql/data
+      - ./replica/start.sh:/replica/start.sh:ro
+    depends_on:
+      primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leaderboard -d leaderboard"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  pgbouncer:
+    build: ./pgbouncer
+    depends_on:
+      primary:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:6432:6432"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 6432"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  primary_data:
+  replica_data:
