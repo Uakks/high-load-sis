@@ -12,4 +12,4 @@ if [ ! -s "$PGDATA/PG_VERSION" ]; then
   # Local dev password only; in production use a secret store.
   sed -i "s#^primary_conninfo = .*#primary_conninfo = 'host=primary port=5432 user=replicator password=replica_dev application_name=replica'#" "$PGDATA/postgresql.auto.conf"
 fi
-exec postgres -c max_connections=150
+exec postgres -D "$PGDATA" -c hot_standby=on -c max_connections=150

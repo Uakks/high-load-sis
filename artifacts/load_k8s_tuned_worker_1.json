@@ -1,0 +1,78 @@
+{
+  "run_id": "0bfcfe02ce",
+  "label": "k8s_tuned_worker_1",
+  "url": "http://leaderboard-api:8000",
+  "started_at_utc": "2026-12-05T02:39:06.216+00:00",
+  "configured_duration_seconds": 60,
+  "actual_elapsed_seconds": 60.175,
+  "target_write_rps": 1250,
+  "target_read_rps": 500,
+  "max_inflight": 56,
+  "players": 100,
+  "timeout_seconds": 1.5,
+  "post_seed_wait_seconds": 2,
+  "offered_requests": {
+    "write": 75000,
+    "top": 15000,
+    "rank": 15000
+  },
+  "issued_requests": {
+    "write": 14012,
+    "top": 2855,
+    "rank": 2901
+  },
+  "dropped_due_to_backpressure": {
+    "write": 41503,
+    "top": 8273,
+    "rank": 8162
+  },
+  "dropped_due_to_scheduler": {
+    "rank": 3937,
+    "write": 19485,
+    "top": 3872
+  },
+  "completed_requests": 19768,
+  "achieved_success_rps": 328.51,
+  "operations": {
+    "write": {
+      "completed": 14012,
+      "successful": 14012,
+      "failed": 0,
+      "success_rps": 232.85,
+      "error_rate": 0.0,
+      "p50_ms": 110.487,
+      "p95_ms": 482.296,
+      "p99_ms": 817.997,
+      "status_codes": {
+        "200": 14012
+      }
+    },
+    "top": {
+      "completed": 2855,
+      "successful": 2855,
+      "failed": 0,
+      "success_rps": 47.44,
+      "error_rate": 0.0,
+      "p50_ms": 103.819,
+      "p95_ms": 471.682,
+      "p99_ms": 787.756,
+      "status_codes": {
+        "200": 2855
+      }
+    },
+    "rank": {
+      "completed": 2901,
+      "successful": 2901,
+      "failed": 0,
+      "success_rps": 48.21,
+      "error_rate": 0.0,
+      "p50_ms": 104.327,
+      "p95_ms": 452.05,
+      "p99_ms": 781.111,
+      "status_codes": {
+        "200": 2901
+      }
+    }
+  },
+  "note": "Latency includes client scheduling after issue and HTTP response time for successful requests."
+}

@@ -113,10 +113,17 @@ BEGIN
     INSERT INTO player_scores AS ps (player_id, best_score)
     VALUES (p_player_id, p_score)
     ON CONFLICT (player_id) DO UPDATE
-        SET best_score = GREATEST(ps.best_score, EXCLUDED.best_score),
-            updated_at = CASE WHEN EXCLUDED.best_score > ps.best_score
-                              THEN now() ELSE ps.updated_at END
+        SET best_score = EXCLUDED.best_score,
+            updated_at = now()
+        WHERE EXCLUDED.best_score > ps.best_score
     RETURNING ps.best_score INTO new_best;
+
+    IF NOT FOUND THEN
+        -- The UPSERT locks the existing row even when its score stays the same.
+        -- Read it in a fresh statement in case the row was inserted concurrently.
+        SELECT ps.best_score INTO STRICT new_best
+        FROM player_scores ps WHERE ps.player_id = p_player_id;
+    END IF;
 
     UPDATE submission_keys k SET best_score_at_submission = new_best
     WHERE k.submission_id = p_submission_id;

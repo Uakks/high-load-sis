@@ -7,6 +7,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+k8s/dev-secrets.env
 *.pem
 *.key
 
@@ -14,11 +15,10 @@ __pycache__/
 .DS_Store
 .idea/
 
-# Logs
+# Logs and raw benchmark output
 *.log
-
-# Benchmark results
 results.csv
 artifacts/*.csv
 artifacts/*.txt
+!artifacts/k8s_*_telemetry.txt
 artifacts/MEASURED_REPORT.md

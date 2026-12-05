@@ -1,0 +1,189 @@
+{
+  "achieved_success_rps": 4102.039069004331,
+  "actual_elapsed_seconds": 25.027065387,
+  "all_success_latency": {
+    "p50_ms": 51.02,
+    "p95_ms": 94.939,
+    "p99_ms": 142.942,
+    "samples": 102662
+  },
+  "all_success_timing": {
+    "after_request_written": {
+      "p50_ms": 49.138000000000005,
+      "p95_ms": 92.06700000000001,
+      "p99_ms": 141.61399999999998,
+      "samples": 102662
+    },
+    "app": {
+      "p50_ms": 46.5,
+      "p95_ms": 87.98,
+      "p99_ms": 139.6,
+      "samples": 102662
+    },
+    "before_request_written": {
+      "p50_ms": 1.181,
+      "p95_ms": 8.464,
+      "p99_ms": 16.981,
+      "samples": 102662
+    },
+    "total": {
+      "p50_ms": 51.02,
+      "p95_ms": 94.939,
+      "p99_ms": 142.942,
+      "samples": 102662
+    }
+  },
+  "completed_requests": 102662,
+  "configured_duration_seconds": 25,
+  "dropped_due_to_backpressure": {
+    "rank": 10116,
+    "top": 10085,
+    "write": 50442
+  },
+  "dropped_due_to_scheduler": {
+    "rank": 241,
+    "top": 244,
+    "write": 1210
+  },
+  "generator": "go-net-http",
+  "issued_requests": {
+    "rank": 14643,
+    "top": 14671,
+    "write": 73348
+  },
+  "label": "p99_control_target",
+  "max_inflight": 224,
+  "note": "Successful-request latency from issue through complete body reads. Before-write timing includes dispatch, pool wait, new connections and writing the request. After-write includes server, network and client receive. Application timing, when available, comes from Server-Timing.",
+  "offered_requests": {
+    "rank": 25000,
+    "top": 25000,
+    "write": 125000
+  },
+  "operations": {
+    "rank": {
+      "completed": 14643,
+      "error_rate": 0,
+      "failed": 0,
+      "p50_ms": 3.468,
+      "p95_ms": 15.444,
+      "p99_ms": 25.459,
+      "status_codes": {
+        "200": 14643
+      },
+      "success_rps": 585.086576215449,
+      "successful": 14643,
+      "timing": {
+        "after_request_written": {
+          "p50_ms": 1.8619999999999999,
+          "p95_ms": 9.137,
+          "p99_ms": 16.986,
+          "samples": 14643
+        },
+        "app": {
+          "p50_ms": 0.69,
+          "p95_ms": 3.88,
+          "p99_ms": 7.46,
+          "samples": 14643
+        },
+        "before_request_written": {
+          "p50_ms": 1.16,
+          "p95_ms": 8.512,
+          "p99_ms": 17.156,
+          "samples": 14643
+        },
+        "total": {
+          "p50_ms": 3.468,
+          "p95_ms": 15.444,
+          "p99_ms": 25.459,
+          "samples": 14643
+        }
+      }
+    },
+    "top": {
+      "completed": 14671,
+      "error_rate": 0,
+      "failed": 0,
+      "p50_ms": 3.502,
+      "p95_ms": 15.644,
+      "p99_ms": 25.444,
+      "status_codes": {
+        "200": 14671
+      },
+      "success_rps": 586.2053649973948,
+      "successful": 14671,
+      "timing": {
+        "after_request_written": {
+          "p50_ms": 1.903,
+          "p95_ms": 9.331,
+          "p99_ms": 16.556,
+          "samples": 14671
+        },
+        "app": {
+          "p50_ms": 0.71,
+          "p95_ms": 3.86,
+          "p99_ms": 7.31,
+          "samples": 14671
+        },
+        "before_request_written": {
+          "p50_ms": 1.163,
+          "p95_ms": 8.534,
+          "p99_ms": 17.271,
+          "samples": 14671
+        },
+        "total": {
+          "p50_ms": 3.502,
+          "p95_ms": 15.644,
+          "p99_ms": 25.444,
+          "samples": 14671
+        }
+      }
+    },
+    "write": {
+      "completed": 73348,
+      "error_rate": 0,
+      "failed": 0,
+      "p50_ms": 64.845,
+      "p95_ms": 100.886,
+      "p99_ms": 155.468,
+      "status_codes": {
+        "200": 73348
+      },
+      "success_rps": 2930.7471277914874,
+      "successful": 73348,
+      "timing": {
+        "after_request_written": {
+          "p50_ms": 63.196999999999996,
+          "p95_ms": 97.345,
+          "p99_ms": 153.714,
+          "samples": 73348
+        },
+        "app": {
+          "p50_ms": 60.07,
+          "p95_ms": 93.1,
+          "p99_ms": 151.14,
+          "samples": 73348
+        },
+        "before_request_written": {
+          "p50_ms": 1.19,
+          "p95_ms": 8.433,
+          "p99_ms": 16.907,
+          "samples": 73348
+        },
+        "total": {
+          "p50_ms": 64.845,
+          "p95_ms": 100.886,
+          "p99_ms": 155.468,
+          "samples": 73348
+        }
+      }
+    }
+  },
+  "players": 400,
+  "post_seed_wait_seconds": 2,
+  "run_id": "61bad8cee6",
+  "started_at_utc": "2026-12-05T02:51:51.993446418Z",
+  "target_read_rps": 2000,
+  "target_write_rps": 5000,
+  "timeout_seconds": 1.5,
+  "url": "http://leaderboard-api:8000"
+}

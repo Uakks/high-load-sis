@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: leaderboard-partitions
+spec:
+  schedule: "0 0 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 4
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: maintenance
+              image: leaderboard-sis4:local
+              imagePullPolicy: IfNotPresent
+              command: ["python", "partition_maintenance.py"]
+              envFrom:
+                - secretRef:
+                    name: leaderboard-secrets

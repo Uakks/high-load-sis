@@ -1,0 +1,137 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: leaderboard-api
+spec:
+  selector:
+    app: leaderboard-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+    - name: grpc
+      port: 50051
+      targetPort: 50051
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: leaderboard-api
+spec:
+  selector:
+    matchLabels:
+      app: leaderboard-api
+  template:
+    metadata:
+      labels:
+        app: leaderboard-api
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: api
+          image: leaderboard-sis4:local
+          imagePullPolicy: IfNotPresent
+          command: ["python", "server.py"]
+          envFrom:
+            - secretRef:
+                name: leaderboard-secrets
+          env:
+            - name: HOST
+              value: 0.0.0.0
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+            - name: REDIS_READS
+              value: "1"
+          ports:
+            - containerPort: 8000
+            - containerPort: 50051
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 150m
+              memory: 128Mi
+            limits:
+              cpu: 750m
+              memory: 512Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: leaderboard-outbox-relay
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: leaderboard-outbox-relay
+  template:
+    metadata:
+      labels:
+        app: leaderboard-outbox-relay
+    spec:
+      containers:
+        - name: relay
+          image: leaderboard-sis4:local
+          imagePullPolicy: IfNotPresent
+          command: ["python", "outbox_relay.py"]
+          envFrom:
+            - secretRef:
+                name: leaderboard-secrets
+          env:
+            - name: KAFKA_BOOTSTRAP
+              value: kafka:9092
+          resources:
+            requests:
+              cpu: 100m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: leaderboard-rank-worker
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1  # single worker owns initial index reconstruction
+  selector:
+    matchLabels:
+      app: leaderboard-rank-worker
+  template:
+    metadata:
+      labels:
+        app: leaderboard-rank-worker
+    spec:
+      containers:
+        - name: worker
+          image: leaderboard-sis4:local
+          imagePullPolicy: IfNotPresent
+          command: ["python", "rank_worker.py"]
+          envFrom:
+            - secretRef:
+                name: leaderboard-secrets
+          env:
+            - name: KAFKA_BOOTSTRAP
+              value: kafka:9092
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+          resources:
+            requests:
+              cpu: 150m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi

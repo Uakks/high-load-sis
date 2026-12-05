@@ -1,0 +1,1103 @@
+Kubernetes p99 follow-up telemetry
+
+
+The UTC snapshots bracket the corresponding Go load trial. The PostgreSQL rows list table name, inserts, updates, and HOT updates. The final pipe-separated row lists WAL records, full-page images, and bytes.
+
+PostgreSQL cgroup CPU quota before and after the in-place resize
+Sat Dec  5 02:54:37 UTC 2026
+100000 100000
+Sat Dec  5 02:54:38 UTC 2026
+200000 100000
+0
+
+p99_control_medium
+2026-12-05T02:51:18Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           17m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    33m          827Mi
+leaderboard-api-7989dbd759-55p4b           5m           35Mi
+leaderboard-api-7989dbd759-5r8wl           5m           35Mi
+leaderboard-api-7989dbd759-j8jwv           5m           35Mi
+leaderboard-api-7989dbd759-k5xqq           5m           35Mi
+leaderboard-api-7989dbd759-sn5sr           4m           35Mi
+leaderboard-api-7989dbd759-trshp           5m           35Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   9m           25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   3m           28Mi
+p99-load                                   0m           0Mi
+postgres-0                                 10m          87Mi
+redis-0                                    12m          10Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 806762
+user_usec 675178
+system_usec 131584
+nice_usec 0
+nr_periods 170
+nr_throttled 7
+throttled_usec 8251
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 783031
+user_usec 652705
+system_usec 130325
+nice_usec 0
+nr_periods 179
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 805589
+user_usec 694362
+system_usec 111227
+nice_usec 0
+nr_periods 165
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 796424
+user_usec 705664
+system_usec 90760
+nice_usec 0
+nr_periods 213
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 816307
+user_usec 684050
+system_usec 132256
+nice_usec 0
+nr_periods 207
+nr_throttled 7
+throttled_usec 46535
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 808760
+user_usec 712143
+system_usec 96617
+nice_usec 0
+nr_periods 175
+nr_throttled 8
+throttled_usec 142227
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 58775745
+user_usec 35461993
+system_usec 23313751
+nice_usec 0
+nr_periods 8453
+nr_throttled 28
+throttled_usec 2155969
+nr_bursts 0
+burst_usec 0
+outbox_events|75323|150642|65427
+player_scores|845|74478|70117
+submission_keys|75323|75323|74770
+1505371|1982|136740934
+2026-12-05T02:51:47Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           17m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    67m          837Mi
+leaderboard-api-7989dbd759-55p4b           350m         39Mi
+leaderboard-api-7989dbd759-5r8wl           95m          38Mi
+leaderboard-api-7989dbd759-j8jwv           88m          37Mi
+leaderboard-api-7989dbd759-k5xqq           56m          37Mi
+leaderboard-api-7989dbd759-sn5sr           100m         39Mi
+leaderboard-api-7989dbd759-trshp           17m          37Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   29m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   21m          28Mi
+p99-load                                   223m         13Mi
+postgres-0                                 395m         201Mi
+redis-0                                    40m          10Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 11999960
+user_usec 6875120
+system_usec 5124840
+nice_usec 0
+nr_periods 438
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 3299830
+user_usec 2570276
+system_usec 729554
+nice_usec 0
+nr_periods 449
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 2810700
+user_usec 2149154
+system_usec 661545
+nice_usec 0
+nr_periods 352
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 2055487
+user_usec 1664541
+system_usec 390945
+nice_usec 0
+nr_periods 395
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 3178527
+user_usec 2404045
+system_usec 774481
+nice_usec 0
+nr_periods 409
+nr_throttled 7
+throttled_usec 46535
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 1949611
+user_usec 1531666
+system_usec 417944
+nice_usec 0
+nr_periods 337
+nr_throttled 8
+throttled_usec 142227
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 70376227
+user_usec 42947532
+system_usec 27428695
+nice_usec 0
+nr_periods 8739
+nr_throttled 52
+throttled_usec 6101669
+nr_bursts 0
+burst_usec 0
+outbox_events|99833|200718|86430
+player_scores|1245|98588|92107
+submission_keys|99833|99833|99254
+1985368|3062|184811793
+
+p99_control_target
+2026-12-05T02:51:48Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           17m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    67m          837Mi
+leaderboard-api-7989dbd759-55p4b           350m         39Mi
+leaderboard-api-7989dbd759-5r8wl           95m          38Mi
+leaderboard-api-7989dbd759-j8jwv           88m          37Mi
+leaderboard-api-7989dbd759-k5xqq           56m          37Mi
+leaderboard-api-7989dbd759-sn5sr           100m         39Mi
+leaderboard-api-7989dbd759-trshp           17m          37Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   29m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   21m          28Mi
+p99-load                                   223m         13Mi
+postgres-0                                 395m         201Mi
+redis-0                                    40m          10Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 12003178
+user_usec 6875352
+system_usec 5127825
+nice_usec 0
+nr_periods 440
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 3303056
+user_usec 2571816
+system_usec 731239
+nice_usec 0
+nr_periods 451
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 2813775
+user_usec 2150619
+system_usec 663155
+nice_usec 0
+nr_periods 354
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 2059220
+user_usec 1665901
+system_usec 393319
+nice_usec 0
+nr_periods 399
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 3183060
+user_usec 2407160
+system_usec 775900
+nice_usec 0
+nr_periods 413
+nr_throttled 7
+throttled_usec 46535
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 1952759
+user_usec 1532514
+system_usec 420244
+nice_usec 0
+nr_periods 339
+nr_throttled 8
+throttled_usec 142227
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 70407342
+user_usec 42963098
+system_usec 27444243
+nice_usec 0
+nr_periods 8744
+nr_throttled 52
+throttled_usec 6101669
+nr_bursts 0
+burst_usec 0
+outbox_events|99833|200718|86430
+player_scores|1245|98588|92107
+submission_keys|99833|99833|99254
+1985368|3062|184811793
+2026-12-05T02:52:18Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           18m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    143m         838Mi
+leaderboard-api-7989dbd759-55p4b           272m         41Mi
+leaderboard-api-7989dbd759-5r8wl           231m         40Mi
+leaderboard-api-7989dbd759-j8jwv           276m         41Mi
+leaderboard-api-7989dbd759-k5xqq           269m         40Mi
+leaderboard-api-7989dbd759-sn5sr           219m         41Mi
+leaderboard-api-7989dbd759-trshp           291m         41Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   50m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   43m          28Mi
+p99-load                                   328m         35Mi
+postgres-0                                 994m         246Mi
+redis-0                                    75m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 18881094
+user_usec 11563141
+system_usec 7317952
+nice_usec 0
+nr_periods 711
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 9947780
+user_usec 7002273
+system_usec 2945506
+nice_usec 0
+nr_periods 722
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 9563415
+user_usec 6646334
+system_usec 2917081
+nice_usec 0
+nr_periods 620
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 8853063
+user_usec 6107563
+system_usec 2745499
+nice_usec 0
+nr_periods 667
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 10168323
+user_usec 7043654
+system_usec 3124669
+nice_usec 0
+nr_periods 680
+nr_throttled 7
+throttled_usec 46535
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 8998595
+user_usec 6234214
+system_usec 2764380
+nice_usec 0
+nr_periods 605
+nr_throttled 8
+throttled_usec 142227
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 95513328
+user_usec 59810052
+system_usec 35703276
+nice_usec 0
+nr_periods 9031
+nr_throttled 300
+throttled_usec 51149469
+nr_bursts 0
+burst_usec 0
+outbox_events|171953|348214|155913
+player_scores|1645|170308|160706
+submission_keys|171953|171953|170526
+3362040|3667|305737854
+
+p99_sql_medium
+2026-12-05T02:53:24Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           19m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    30m          831Mi
+leaderboard-api-7989dbd759-55p4b           5m           39Mi
+leaderboard-api-7989dbd759-5r8wl           4m           39Mi
+leaderboard-api-7989dbd759-j8jwv           4m           39Mi
+leaderboard-api-7989dbd759-k5xqq           5m           39Mi
+leaderboard-api-7989dbd759-sn5sr           4m           39Mi
+leaderboard-api-7989dbd759-trshp           4m           39Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   10m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   3m           28Mi
+p99-load                                   0m           1Mi
+postgres-0                                 43m          259Mi
+redis-0                                    11m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 19176975
+user_usec 11788310
+system_usec 7388664
+nice_usec 0
+nr_periods 957
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 10199313
+user_usec 7211136
+system_usec 2988176
+nice_usec 0
+nr_periods 961
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 9834998
+user_usec 6864682
+system_usec 2970316
+nice_usec 0
+nr_periods 875
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 9143441
+user_usec 6334243
+system_usec 2809197
+nice_usec 0
+nr_periods 929
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 11416666
+user_usec 8143969
+system_usec 3272697
+nice_usec 0
+nr_periods 943
+nr_throttled 17
+throttled_usec 260612
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 9256168
+user_usec 6442066
+system_usec 2814102
+nice_usec 0
+nr_periods 852
+nr_throttled 8
+throttled_usec 142227
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 97122313
+user_usec 60968879
+system_usec 36153433
+nice_usec 0
+nr_periods 9571
+nr_throttled 301
+throttled_usec 51216980
+nr_bursts 0
+burst_usec 0
+outbox_events|174115|348218|155913
+player_scores|1647|172466|162847
+submission_keys|174115|174115|172673
+3404810|3678|309701723
+2026-12-05T02:53:54Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           19m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    47m          831Mi
+leaderboard-api-7989dbd759-55p4b           34m          39Mi
+leaderboard-api-7989dbd759-5r8wl           9m           39Mi
+leaderboard-api-7989dbd759-j8jwv           27m          39Mi
+leaderboard-api-7989dbd759-k5xqq           7m           39Mi
+leaderboard-api-7989dbd759-sn5sr           155m         41Mi
+leaderboard-api-7989dbd759-trshp           112m         40Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   25m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   21m          29Mi
+p99-load                                   8m           13Mi
+postgres-0                                 165m         262Mi
+redis-0                                    14m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 19847285
+user_usec 12309474
+system_usec 7537810
+nice_usec 0
+nr_periods 1102
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 10856413
+user_usec 7701760
+system_usec 3154653
+nice_usec 0
+nr_periods 1093
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 10370106
+user_usec 7277133
+system_usec 3092973
+nice_usec 0
+nr_periods 988
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 9656105
+user_usec 6744990
+system_usec 2911115
+nice_usec 0
+nr_periods 1062
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 18269017
+user_usec 12321723
+system_usec 5947294
+nice_usec 0
+nr_periods 1215
+nr_throttled 18
+throttled_usec 280125
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 17630027
+user_usec 11263821
+system_usec 6366205
+nice_usec 0
+nr_periods 1105
+nr_throttled 14
+throttled_usec 1657869
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 107921133
+user_usec 68243205
+system_usec 39677927
+nice_usec 0
+nr_periods 9859
+nr_throttled 304
+throttled_usec 51719166
+nr_bursts 0
+burst_usec 0
+outbox_events|198771|398798|173032
+player_scores|2047|174372|162847
+submission_keys|198771|198771|197000
+3882520|7645|379054091
+
+p99_sql_target
+2026-12-05T02:53:55Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           19m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    47m          831Mi
+leaderboard-api-7989dbd759-55p4b           34m          39Mi
+leaderboard-api-7989dbd759-5r8wl           9m           39Mi
+leaderboard-api-7989dbd759-j8jwv           27m          39Mi
+leaderboard-api-7989dbd759-k5xqq           7m           39Mi
+leaderboard-api-7989dbd759-sn5sr           155m         41Mi
+leaderboard-api-7989dbd759-trshp           112m         40Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   25m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   21m          29Mi
+p99-load                                   8m           13Mi
+postgres-0                                 165m         262Mi
+redis-0                                    14m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 19851338
+user_usec 12310971
+system_usec 7540366
+nice_usec 0
+nr_periods 1108
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 10859911
+user_usec 7703770
+system_usec 3156140
+nice_usec 0
+nr_periods 1095
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 10373631
+user_usec 7278070
+system_usec 3095560
+nice_usec 0
+nr_periods 990
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 9661725
+user_usec 6748807
+system_usec 2912917
+nice_usec 0
+nr_periods 1067
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 18272227
+user_usec 12321723
+system_usec 5950504
+nice_usec 0
+nr_periods 1217
+nr_throttled 18
+throttled_usec 280125
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 17633554
+user_usec 11265013
+system_usec 6368540
+nice_usec 0
+nr_periods 1107
+nr_throttled 14
+throttled_usec 1657869
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 107945040
+user_usec 68251702
+system_usec 39693338
+nice_usec 0
+nr_periods 9865
+nr_throttled 304
+throttled_usec 51719166
+nr_bursts 0
+burst_usec 0
+outbox_events|198778|398798|173032
+player_scores|2047|174372|162847
+submission_keys|198778|198778|197007
+3882520|7645|379054091
+2026-12-05T02:54:24Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           20m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    83m          832Mi
+leaderboard-api-7989dbd759-55p4b           247m         41Mi
+leaderboard-api-7989dbd759-5r8wl           270m         41Mi
+leaderboard-api-7989dbd759-j8jwv           286m         42Mi
+leaderboard-api-7989dbd759-k5xqq           188m         41Mi
+leaderboard-api-7989dbd759-sn5sr           218m         42Mi
+leaderboard-api-7989dbd759-trshp           126m         42Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   46m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   44m          29Mi
+p99-load                                   340m         46Mi
+postgres-0                                 366m         280Mi
+redis-0                                    38m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 26362580
+user_usec 16902924
+system_usec 9459656
+nice_usec 0
+nr_periods 1376
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 17684051
+user_usec 12331700
+system_usec 5352350
+nice_usec 0
+nr_periods 1370
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 17630721
+user_usec 12151584
+system_usec 5479136
+nice_usec 0
+nr_periods 1259
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 16863077
+user_usec 11412162
+system_usec 5450915
+nice_usec 0
+nr_periods 1337
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 24920265
+user_usec 16791230
+system_usec 8129035
+nice_usec 0
+nr_periods 1488
+nr_throttled 18
+throttled_usec 280125
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 24840334
+user_usec 16080681
+system_usec 8759653
+nice_usec 0
+nr_periods 1379
+nr_throttled 14
+throttled_usec 1657869
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 133136694
+user_usec 85107944
+system_usec 48028749
+nice_usec 0
+nr_periods 10161
+nr_throttled 552
+throttled_usec 97183215
+nr_bursts 0
+burst_usec 0
+outbox_events|268433|540096|241011
+player_scores|2447|176710|162847
+submission_keys|268433|268433|266384
+5122328|7664|484749893
+
+p99_cpu_medium
+2026-12-05T02:54:38Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           20m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    100m         832Mi
+leaderboard-api-7989dbd759-55p4b           204m         39Mi
+leaderboard-api-7989dbd759-5r8wl           164m         39Mi
+leaderboard-api-7989dbd759-j8jwv           253m         40Mi
+leaderboard-api-7989dbd759-k5xqq           289m         42Mi
+leaderboard-api-7989dbd759-sn5sr           264m         42Mi
+leaderboard-api-7989dbd759-trshp           290m         42Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   50m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   45m          29Mi
+p99-load                                   290m         2Mi
+postgres-0                                 993m         288Mi
+redis-0                                    76m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 26430264
+user_usec 16954460
+system_usec 9475804
+nice_usec 0
+nr_periods 1429
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 17741637
+user_usec 12375744
+system_usec 5365893
+nice_usec 0
+nr_periods 1424
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 17684951
+user_usec 12193148
+system_usec 5491802
+nice_usec 0
+nr_periods 1306
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 16917090
+user_usec 11446455
+system_usec 5470634
+nice_usec 0
+nr_periods 1387
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 24975903
+user_usec 16833199
+system_usec 8142704
+nice_usec 0
+nr_periods 1542
+nr_throttled 18
+throttled_usec 280125
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 24902308
+user_usec 16132182
+system_usec 8770125
+nice_usec 0
+nr_periods 1437
+nr_throttled 14
+throttled_usec 1657869
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 133495203
+user_usec 85297027
+system_usec 48198176
+nice_usec 0
+nr_periods 10292
+nr_throttled 552
+throttled_usec 97183215
+nr_bursts 0
+burst_usec 0
+outbox_events|270054|540096|241011
+player_scores|2447|176721|162847
+submission_keys|270054|270054|268004
+5143763|7664|486596335
+2026-12-05T02:55:08Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           21m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    58m          832Mi
+leaderboard-api-7989dbd759-55p4b           211m         41Mi
+leaderboard-api-7989dbd759-5r8wl           15m          39Mi
+leaderboard-api-7989dbd759-j8jwv           43m          41Mi
+leaderboard-api-7989dbd759-k5xqq           86m          40Mi
+leaderboard-api-7989dbd759-sn5sr           16m          40Mi
+leaderboard-api-7989dbd759-trshp           38m          40Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   31m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   9m           29Mi
+p99-load                                   146m         23Mi
+postgres-0                                 280m         290Mi
+redis-0                                    30m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 32087621
+user_usec 20716586
+system_usec 11371035
+nice_usec 0
+nr_periods 1696
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 19583525
+user_usec 13815751
+system_usec 5767773
+nice_usec 0
+nr_periods 1671
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 19293306
+user_usec 13369922
+system_usec 5923383
+nice_usec 0
+nr_periods 1481
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 19328652
+user_usec 13298598
+system_usec 6030053
+nice_usec 0
+nr_periods 1633
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 25854711
+user_usec 17527171
+system_usec 8327539
+nice_usec 0
+nr_periods 1707
+nr_throttled 18
+throttled_usec 280125
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 29669383
+user_usec 19320976
+system_usec 10348407
+nice_usec 0
+nr_periods 1705
+nr_throttled 14
+throttled_usec 1657869
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 145916220
+user_usec 93855389
+system_usec 52060831
+nice_usec 0
+nr_periods 10585
+nr_throttled 553
+throttled_usec 97361487
+nr_bursts 0
+burst_usec 0
+outbox_events|294934|590716|258987
+player_scores|2847|178631|162847
+submission_keys|294934|294934|291983
+5642648|7693|529657390
+
+p99_cpu_target
+2026-12-05T02:55:09Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           21m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    58m          832Mi
+leaderboard-api-7989dbd759-55p4b           211m         41Mi
+leaderboard-api-7989dbd759-5r8wl           15m          39Mi
+leaderboard-api-7989dbd759-j8jwv           43m          41Mi
+leaderboard-api-7989dbd759-k5xqq           86m          40Mi
+leaderboard-api-7989dbd759-sn5sr           16m          40Mi
+leaderboard-api-7989dbd759-trshp           38m          40Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   31m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   9m           29Mi
+p99-load                                   146m         23Mi
+postgres-0                                 280m         290Mi
+redis-0                                    30m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 32091307
+user_usec 20719038
+system_usec 11372268
+nice_usec 0
+nr_periods 1698
+nr_throttled 11
+throttled_usec 38179
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 19587521
+user_usec 13816218
+system_usec 5771303
+nice_usec 0
+nr_periods 1677
+nr_throttled 7
+throttled_usec 163736
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 19297253
+user_usec 13371479
+system_usec 5925773
+nice_usec 0
+nr_periods 1486
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 19332408
+user_usec 13301112
+system_usec 6031296
+nice_usec 0
+nr_periods 1637
+nr_throttled 7
+throttled_usec 136632
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 25860693
+user_usec 17531546
+system_usec 8329146
+nice_usec 0
+nr_periods 1711
+nr_throttled 18
+throttled_usec 280125
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 29672855
+user_usec 19322892
+system_usec 10349963
+nice_usec 0
+nr_periods 1710
+nr_throttled 14
+throttled_usec 1657869
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 145956879
+user_usec 93874438
+system_usec 52082441
+nice_usec 0
+nr_periods 10593
+nr_throttled 553
+throttled_usec 97361487
+nr_bursts 0
+burst_usec 0
+outbox_events|294934|590716|258987
+player_scores|2847|178631|162847
+submission_keys|294934|294934|291983
+5642700|7693|529661558
+2026-12-05T02:55:38Z
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+leaderboard-api   6/6     6            6           21m
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    279m         937Mi
+leaderboard-api-7989dbd759-55p4b           502m         43Mi
+leaderboard-api-7989dbd759-5r8wl           377m         42Mi
+leaderboard-api-7989dbd759-j8jwv           77m          42Mi
+leaderboard-api-7989dbd759-k5xqq           396m         42Mi
+leaderboard-api-7989dbd759-sn5sr           348m         42Mi
+leaderboard-api-7989dbd759-trshp           271m         42Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   43m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   72m          29Mi
+p99-load                                   344m         40Mi
+postgres-0                                 1041m        294Mi
+redis-0                                    39m          11Mi
+pod/leaderboard-api-7989dbd759-55p4b
+usage_usec 46410462
+user_usec 29564164
+system_usec 16846297
+nice_usec 0
+nr_periods 1967
+nr_throttled 40
+throttled_usec 419092
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-5r8wl
+usage_usec 28340451
+user_usec 19847269
+system_usec 8493181
+nice_usec 0
+nr_periods 1948
+nr_throttled 9
+throttled_usec 218906
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-j8jwv
+usage_usec 26567233
+user_usec 18588975
+system_usec 7978258
+nice_usec 0
+nr_periods 1755
+nr_throttled 7
+throttled_usec 162112
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-k5xqq
+usage_usec 29270283
+user_usec 20074973
+system_usec 9195309
+nice_usec 0
+nr_periods 1906
+nr_throttled 8
+throttled_usec 170537
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-sn5sr
+usage_usec 36761804
+user_usec 24759963
+system_usec 12001841
+nice_usec 0
+nr_periods 1983
+nr_throttled 19
+throttled_usec 281633
+nr_bursts 0
+burst_usec 0
+pod/leaderboard-api-7989dbd759-trshp
+usage_usec 41106816
+user_usec 26983452
+system_usec 14123363
+nice_usec 0
+nr_periods 1985
+nr_throttled 17
+throttled_usec 1721753
+nr_bursts 0
+burst_usec 0
+pod/postgres-0
+usage_usec 187785344
+user_usec 121965729
+system_usec 65819615
+nice_usec 0
+nr_periods 10888
+nr_throttled 565
+throttled_usec 97649124
+nr_bursts 0
+burst_usec 0
+outbox_events|409264|824226|369616
+player_scores|3247|181128|162847
+submission_keys|409264|409264|406054
+7698734|7693|704261011

@@ -1,159 +1,223 @@
-# Live Game Leaderboard — SIS #2 + SIS #3 (Python + PostgreSQL)
+# Live Game Leaderboard — SIS #2 + SIS #3 + SIS #4
 
-One **working application** for both assignments: gRPC and REST call the same database-backed leaderboard. No dictionary storing player scores.
+**Python 3.12**, gRPC + REST, PostgreSQL 17 primary/replica, PgBouncer, Redis exact-order ranking, Kafka KRaft, transactional outbox, Kubernetes/HPA and real concurrent load-test tooling. This is a continuation of the same project, not a disconnected example.
 
-- **SIS #2:** service interface, idempotency, timeouts/retries, gRPC vs REST/JSON latency and payload-size benchmark.
-- **SIS #3:** PostgreSQL schemas/indexes, day-partitioned submission history, `EXPLAIN ANALYZE`, streaming read replica, PgBouncer pooling, before/after p95/p99 benchmark.
+The reference design separates durable score submission from asynchronous ranking updates. PostgreSQL commits the score and outbox event, Kafka carries the event, and Redis serves the ranked view. The [architecture comparison](docs/ARCHITECTURE_COMPARISON.md) maps the Excalidraw design to this implementation.
 
-> **Language warning:** The SIS #2 screenshot explicitly requires **Java**. This is a Python implementation as requested, so obtain instructor permission before submission.
+> **Submission language note:** SIS #2 originally specified Java; you requested Python. Obtain instructor approval if Java is still compulsory.
+>
+> **Environment note:** The development stack uses **sample-only passwords**, plaintext Kafka and local ports; it is not production-secure. See `docs/SIS4_REPORT.md` for limitations.
 
-## Architecture
+## Assignment coverage
+
+| Assignment | Implemented | Files |
+|---|---|---|
+| SIS #2 communication | REST/JSON and gRPC/protobuf, retries, timeout and serialized size benchmark | `server.py`, `leaderboard.proto`, `benchmark.py`, `smoke.py` |
+| SIS #3 data | Durable score SQL function, idempotency, partitioned history, indexes, streaming replica, PgBouncer, SQL plans | `sql/`, `db.py`, `bench.py`, `verify.py`, `seed.py`, `replica/`, `pgbouncer/` |
+| SIS #4 caching | Redis sorted-set top-N and rank, atomic monotonic Lua, SQL fallback and circuit breaker | `ranking.py`, `cache.py`, `rank_worker.py` |
+| SIS #4 async | PostgreSQL transactional outbox, leased relay, Kafka topics, worker manual offsets and dead-letter topic | `outbox_relay.py`, `rank_worker.py`, `sql/04_sis4_outbox.sql` |
+| SIS #4 resilience | retries/replay, bounded pools, `/healthz` + `/readyz`, partition upkeep | `server.py`, `partition_maintenance.py`, `k8s/` |
+| SIS #4 scale-out | Docker Compose stack and Kubernetes API autoscaling with Metrics Server | `docker-compose.yml`, `Dockerfile`, `k8s/hpa.yaml` |
+| SIS #4 measurements | Concurrent offered-load benchmark + calculated bottleneck report | `load_test.py`, `analyze_load.py`, `artifacts/` |
+
+### Request flow
 
 ```text
-                        Game client / benchmark
-                          /                 \
-                     gRPC :50051        REST :8000
-                          \                 /
-                             server.py
-                                 |
-                          db.py (SQL logic)
-                                 |
-                    psycopg connection pool
-                                 |
-                      PgBouncer :6432
-                                 |
-                     PostgreSQL primary :5432  ---- WAL ----> Replica :5433
-                   /         |         \                      (optional reads)
-             player_scores  submission_keys  score_submissions (daily partitions)
-                           + outbox_events (Kafka integration point; Kafka NOT running here)
+REST :8000 / gRPC :50051
+       |
+       v
+  server.py -> db.py ---------> PostgreSQL primary (committed score + outbox)
+                  |                       |
+             cache.py                    v
+                  |                outbox_relay.py
+                  v                       |
+                Redis <--- rank_worker.py <--- Kafka score-updates
+                  ^       (manual ACK after Redis)
+                  |
+           SQL fallback on unavailable / not-ready Redis
 ```
 
-Write path: score → `accept_score()` → one database transaction updating the best score, idempotency record, partitioned audit history, and outbox event.
+The API **synchronously confirms a durable PostgreSQL write**, but cached rankings are **eventually consistent** through Kafka. Duplicate submission IDs never apply a second update. Redis supports exact signed-int64 nonnegative values using padded lexicographic ZSET members instead of floating-point scores.
 
-Read path: top-N uses PostgreSQL's `(best_score DESC, player_id DESC)` index; individual rank counts higher score / player-ID pairs. **The full 10M / p99 < 50ms scaling design still requires a dedicated ranking system such as Redis.**
+## Option A — full Docker stack (recommended first)
 
-## Requirements
+Use Docker Compose v2 with Docker running and Python 3.12 for the host tools. The local ports are `5433` for the primary, `5436` for the replica, `6432` for PgBouncer, `6380` for Redis, `29092` for Kafka, `8000` for REST and `50051` for gRPC. Override the host Redis port with `REDIS_HOST_PORT` if needed. Containers connect to Redis on `redis:6379`.
 
-- Docker Desktop (for PostgreSQL primary + read replica + PgBouncer)
-- Python 3.10+; free ports **5432, 5433, 6432, 50051, 8000**
-
-## Quick start (run commands in the project root)
-
-**1. Start database services:**
+**1. Start services:**
 
 ```bash
 docker compose up -d --build
 docker compose ps
+docker compose logs -f rank-worker outbox-relay
 ```
 
-**2. Create tables, indexes, partitions, and `accept_score()` function:**
+The Compose stack includes the API, so **do not also start `python server.py` on the same host ports**. The `api` service is already serving REST on `http://127.0.0.1:8000` and gRPC on `127.0.0.1:50051`.
+
+The `db-migrate` service applies the schema and outbox migration automatically for both new and existing PostgreSQL volumes before starting application services. Check `docker compose logs db-migrate` if a migration fails. If your existing database uses custom credentials, set the matching credentials in Compose before upgrading.
+
+**2. Install the host tools and run the checks**
 
 ```bash
-docker compose exec -T primary psql -U leaderboard -d leaderboard < sql/01_schema.sql
-```
-
-**3. Create your Python environment and install packages:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate    # on macOS/Linux
+python3.12 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-**4. Optional: regenerate gRPC Python modules if you change `leaderboard.proto`:**
-
-```bash
-python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. leaderboard.proto
-```
-
-Both `leaderboard_pb2.py` and `leaderboard_pb2_grpc.py` are already included, so you can skip this step unless you change `leaderboard.proto`. Never edit generated files by hand.
-
-**5. Populate the before/after database tables with identical mock data:**
-
-```bash
-python seed.py --players 10000 --events 28000
+python -m unittest discover -s tests -v
 python verify.py
+python smoke.py --verify-redis
 ```
 
-Use `--players 100000 --events 280000` for the larger SIS #3 experiment. **Warning:** `seed.py` truncates both datasets, idempotency keys, and outbox events. Do not run it after you create scores you want to keep.
+`verify.py` rolls back its PostgreSQL writes. `smoke.py` writes a unique player through both APIs and checks both scores directly in Redis before comparing API responses. Set `REDIS_URL` if you override the host port.
 
-**6. Start both APIs (Terminal 1):**
+**3. Check the Redis and Kafka pipeline**
 
 ```bash
-python server.py
+curl http://127.0.0.1:8000/healthz
+curl http://127.0.0.1:8000/readyz
+curl http://127.0.0.1:8000/top?n=5
+docker compose exec redis redis-cli ZCARD leaderboard:v1:rankings
+docker compose exec primary psql -U leaderboard -d leaderboard -c "SELECT count(*) FROM outbox_events WHERE published_at IS NULL;"
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group leaderboard-redis-v1
 ```
 
-Both gRPC and REST now **write/read PostgreSQL**, not dictionaries. They share one database.
+A short-lived pending outbox count or Kafka consumer lag is normal; a continuously growing one means the async pipeline cannot keep up. A newly bootstrapped Redis index is marked ready only **after** being rebuilt from PostgreSQL.
 
-**7. Test in a second terminal (activate `.venv` there too):**
+**4. Exercise Redis fallback on development data**
 
 ```bash
+docker compose stop redis
+curl 'http://127.0.0.1:8000/top?n=5'   # should fall back to PostgreSQL
+docker compose start redis
+# the worker may restart/rebuild its Redis projection; check its logs
+docker compose logs --tail=60 rank-worker
+```
+
+Run on development data only. Kafka outage simulation: `docker compose stop kafka` → submit a score (PostgreSQL must still accept it) → `docker compose start kafka`; the outbox relay eventually drains and the worker catches up. The Kafka single broker is not highly available.
+
+### SIS #3 existing benchmarks
+
+The older scripts still work against the local ports above:
+
+```bash
+python benchmark.py --calls 100  # API gRPC vs REST latency
+python pool_demo.py              # PgBouncer vs direct PostgreSQL
+```
+
+For destructive SIS #3 DB seeding, **stop the SIS #4 pipeline first** and rebuild Redis after it:
+
+```bash
+docker compose stop api rank-worker outbox-relay
+python seed.py --players 10000 --events 28000   # TRUNCATES test datasets!
+python bench.py --calls 100 --workers 4
+docker compose start api rank-worker outbox-relay
+```
+
+SIS #3's `bench.py` writes query plans and measured before/after data into `artifacts/`; it is **not** the 7,000 RPS SIS #4 load test.
+
+## Option B — Kubernetes / HPA
+
+Prerequisites: `kubectl`, a running local cluster (e.g. **kind** or **minikube**), a **default StorageClass** for PVCs, and **Metrics Server** for CPU HPA. This demonstration deploys one PostgreSQL primary, one Kafka broker, one Redis instance, the API (2–6 replicas), relay, worker and partition CronJob. Docker Compose's replica and PgBouncer are **not** included in the minimal K8s stack; API pods have a bounded Psycopg connection pool (`DB_POOL_MAX=8`).
+
+**1. Build and load the application image:**
+
+```bash
+docker build -t leaderboard-sis4:local .
+# If using kind, e.g. cluster named 'kind':
+kind load docker-image leaderboard-sis4:local --name kind
+# OR, if using minikube:
+# minikube image load leaderboard-sis4:local
+```
+
+**2. Prepare a local development Secret.** Don't commit `k8s/dev-secrets.env`:
+
+```bash
+cp k8s/dev-secrets.example.env k8s/dev-secrets.env
+# Edit POSTGRES_PASSWORD and the matching password in POOL_DSN / PRIMARY_DSN
+```
+
+**3. Deploy and initialize schema:**
+
+```bash
+bash scripts/deploy_k8s.sh
+kubectl -n leaderboard get pods
+kubectl -n leaderboard get hpa
+kubectl -n leaderboard top pods       # requires Metrics Server
+```
+
+The script creates the namespace and Secret, waits for the data services, initializes the PostgreSQL schema and Kafka topics, and then deploys the application and HPA. If the pods show `ImagePullBackOff`, load the image into the cluster. If HPA shows `<unknown>` for CPU usage, check that Metrics Server can scrape the cluster nodes.
+
+**4. Access API locally and verify:**
+
+```bash
+kubectl -n leaderboard port-forward svc/leaderboard-api 8000:8000 50051:50051
+# In another terminal:
 python smoke.py
-
-curl -X POST http://127.0.0.1:8000/score \
-  -H 'Content-Type: application/json' \
-  -d '{"submission_id":"manual1","player_id":"Alice","score":1500}'
-
-curl 'http://127.0.0.1:8000/top?n=10'
-curl 'http://127.0.0.1:8000/rank?player_id=Alice'
 ```
 
-**8. SIS #2 benchmark:**
+**5. Observe pod scaling:**
 
 ```bash
-python benchmark.py --calls 100
+kubectl -n leaderboard get hpa leaderboard-api-hpa --watch
+kubectl -n leaderboard get deployment leaderboard-api --watch
+kubectl -n leaderboard top pods
 ```
 
-Creates `results.csv`: gRPC vs REST for all three operations, measuring mean, p50, p95, p99, and serialized message-body sizes. The 1 s timeout is **per attempt**; retries are limited to transient errors. Results are *measured locally*, not proof of 7k RPS.
+When the load raises CPU utilization above the 65% target, the HPA may increase API pods up to 6, provided Metrics Server reports valid data and the cluster has enough resources. CPU-based scaling may NOT react to I/O-bound request saturation.
 
-**9. SIS #3 before/after database benchmark:**
+## Actual load test and analysis (SIS #4 requirement)
 
-Stop `server.py` first if you want an uncontended benchmark. **Re-run `seed.py` first** to restore identical baseline/tuned datasets (this erases previous API-written data).
+The load generator creates test players before the timed interval and records successful throughput, response latency, errors and drops. Run it directly against Docker Compose.
 
 ```bash
-python seed.py --players 100000 --events 280000
-python bench.py --calls 250 --workers 8
-python pool_demo.py
+python load_test.py --writes 100 --reads 100 --duration 30 --label warmup
+python load_test.py --writes 1000 --reads 400 --duration 60 --inflight 300 --label medium
+python load_test.py --writes 5000 --reads 2000 --duration 60 --inflight 500 --label target
+python analyze_load.py artifacts/load_target.json
 ```
 
-`bench.py` writes actual results to:
-
-- `artifacts/explain_before_after.txt` — actual `EXPLAIN (ANALYZE, BUFFERS, ...)` query plans.
-- `artifacts/benchmarks.csv` — measured p50/p95/p99 and RPS before and after tuning.
-- `artifacts/MEASURED_REPORT.md` — automatically created comparison and gains or regressions.
-
-For a faster functional check use `--players 10000 --events 28000` and `--calls 100`.
-
-**10. Read replica:** `bench.py` verifies `pg_is_in_recovery()` and runs read queries on port **5433**. To point API reads at the replica (optional), start `server.py` like this:
+For Kubernetes, run the generator inside the cluster against the Service so requests reach the API replicas through the same endpoint. Use a port-forward for smoke tests against a single pod.
 
 ```bash
-READ_DSN=postgresql://leaderboard:leaderboard_dev@127.0.0.1:5433/leaderboard python server.py
+kubectl -n leaderboard run sis4-load --restart=Never --image=leaderboard-sis4:local \
+  --image-pull-policy=IfNotPresent --command -- sleep 1800
+kubectl -n leaderboard wait --for=condition=Ready pod/sis4-load --timeout=60s
+kubectl -n leaderboard exec sis4-load -- python load_test.py --url http://leaderboard-api:8000 \
+  --writes 5000 --reads 2000 --duration 60 --inflight 500 --label target --output /tmp/load
+kubectl -n leaderboard cp sis4-load:/tmp/load/. artifacts/
+python analyze_load.py artifacts/load_target.json
 ```
 
-In this mode, new writes may **not** immediately be visible in top-N/rank requests due to replication lag. Default server mode reads from the primary through PgBouncer, preserving read-your-writes for successfully committed scores.
+Each trial produces these files.
 
-## File guide
+```text
+artifacts/
+  load_target.json          # achieved throughput, p50/p95/p99, failures, drops
+  load_target.csv           # per-request status and latency
+  bottlenecks_target.md     # findings derived from measured results
+```
 
-| File | Responsibility |
-|---|---|
-| `leaderboard.proto` | gRPC contract |
-| `server.py` | gRPC + REST network handlers |
-| `db.py` | PostgreSQL operations shared by both handlers |
-| `sql/01_schema.sql` | Baseline/tuned schema, indexes, partitioning, transaction function |
-| `seed.py`, `verify.py` | Mock data and transactional correctness tests |
-| `smoke.py` | Cross-protocol end-to-end test |
-| `benchmark.py` | SIS #2 latency and payload comparison |
-| `bench.py` | SIS #3 before/after SQL latency and EXPLAIN ANALYZE |
-| `docker-compose.yml` | Primary, streaming replica, PgBouncer |
-| `pool_demo.py` | Demonstration of database connection pooling |
-| `docs/SIS2_NOTES.md`, `docs/SIS3_REPORT.md`, `docs/DEFENSE_NOTES.md` | Explanation and defense notes |
+The `--writes` and `--reads` rates specify the offered workload. Use the successful RPS and p99 from the output to evaluate throughput and latency. The tool counts both in-flight-cap drops and missed scheduling windows.
 
-## Technical notes
+The [SIS #4 report](docs/SIS4_REPORT.md) records the Kubernetes trials and bottleneck analysis against the 50 ms p99 and 7,000 requests/sec targets.
 
-- The schema creates **15 day partitions** centered on the startup day (14 days including today, plus tomorrow). For longer running deployments, automate rolling partition creation and retention.
-- Duplicate submission IDs remain globally unique in `submission_keys`, even though score history is partitioned by date.
-- Kafka/Redis were part of the original design, but are **not running** in this combined SIS #2/#3 exercise. `outbox_events` is the future Kafka relay integration point.
-- No benchmarks are fabricated. Run the commands above on your machine and include generated CSV and query-plan results in your submission.
-- Docker Compose uses local-development passwords and binds its ports only to localhost.
+## Project structure
 
-Stop services with `docker compose down`. This keeps the PostgreSQL volume; `docker compose down -v` would delete the database volumes.
+```text
+server.py, db.py                    REST/gRPC API and authoritative SQL layer
+leaderboard.proto, leaderboard_pb2*  gRPC contract / generated bindings
+cache.py, ranking.py               Redis reads, circuit breaker, exact sorting / Lua
+outbox_relay.py                     PostgreSQL outbox -> Kafka with delivery ACKs
+rank_worker.py, rebuild_redis.py    Kafka -> Redis ranking projection
+partition_maintenance.py           Daily PostgreSQL history partitions
+sql/                                 schema, migration and inspection queries
+replica/, scripts/, pgbouncer/      replication scripts, deploy, pooling
+Dockerfile, docker-compose.yml      local complete stack
+k8s/                                 Kubernetes StatefulSets, Deployments, HPA
+benchmark.py, bench.py              earlier SIS #2/#3 benchmarks
+load_test.py, analyze_load.py       SIS #4 rate/latency testing and analysis
+verify.py, smoke.py, tests/         correctness and integration tests
+docs/                                reports and defense notes
+```
+
+## Risks to acknowledge in defense
+
+The Kubernetes demo has **single-node Kafka, Redis and PostgreSQL**, so HPA makes the **API horizontally scalable**, but it doesn't create automatic multi-node failover for the databases or broker. Kafka can lag behind PostgreSQL, making cached reads temporarily stale. `rank_worker` intentionally has one replica because its startup rebuild resets the Redis index; scaling consumers safely needs a dedicated bootstrap coordinator. For a production design use authentication/TLS, multiple broker replicas, managed HA databases, observability and real 10-million-user performance tests.

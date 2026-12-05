@@ -1,3 +1,4 @@
+# Educational LOCAL stack. Credentials, PLAINTEXT Kafka and ports are not production safe.
 services:
   primary:
     image: postgres:17-alpine
@@ -6,17 +7,35 @@ services:
       POSTGRES_PASSWORD: leaderboard_dev
       POSTGRES_DB: leaderboard
       PGDATA: /var/lib/postgresql/data/pgdata
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        install -m 0644 /config/init-replication.sh /docker-entrypoint-initdb.d/01-replication.sh
+        exec docker-entrypoint.sh "$$@"
+      - postgres-entrypoint
     command: ["postgres", "-c", "wal_level=replica", "-c", "max_wal_senders=10", "-c", "max_replication_slots=10", "-c", "max_connections=150"]
     ports:
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:5433:5432"  # avoids an existing macOS PostgreSQL on :5432
     volumes:
       - primary_data:/var/lib/postgresql/data
-      - ./scripts/init-replication.sh:/docker-entrypoint-initdb.d/01-init-replication.sh:ro
+      - ./scripts/init-replication.sh:/config/init-replication.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U leaderboard -d leaderboard"]
-      interval: 3s
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "leaderboard", "-d", "leaderboard"]
+      interval: 5s
       timeout: 3s
       retries: 20
+
+  db-migrate:
+    image: postgres:17-alpine
+    environment:
+      PGPASSWORD: leaderboard_dev
+    volumes:
+      - ./sql:/schema:ro
+    depends_on:
+      primary:
+        condition: service_healthy
+    entrypoint: ["psql", "-h", "primary", "-U", "leaderboard", "-d", "leaderboard", "-v", "ON_ERROR_STOP=1", "--single-transaction", "-f", "/schema/01_schema.sql", "-f", "/schema/04_sis4_outbox.sql"]
 
   replica:
     image: postgres:17-alpine
@@ -35,23 +54,134 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U leaderboard -d leaderboard"]
-      interval: 3s
+      interval: 5s
       timeout: 3s
       retries: 30
 
   pgbouncer:
     build: ./pgbouncer
+    ports:
+      - "127.0.0.1:6432:6432"
     depends_on:
       primary:
         condition: service_healthy
-    ports:
-      - "127.0.0.1:6432:6432"
     healthcheck:
-      test: ["CMD-SHELL", "nc -z 127.0.0.1 6432"]
+      test: ["CMD", "nc", "-z", "127.0.0.1", "6432"]
       interval: 3s
       timeout: 3s
       retries: 20
 
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6380}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  kafka:
+    image: apache/kafka:4.1.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_NUM_PARTITIONS: 6
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    ports:
+      - "127.0.0.1:29092:29092"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  kafka-init:
+    image: apache/kafka:4.1.0
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic score-updates --partitions 6 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic score-deadletter --partitions 3 --replication-factor 1
+
+  api:
+    build: .
+    environment: &api_env
+      HOST: 0.0.0.0
+      POOL_DSN: postgresql://leaderboard:leaderboard_dev@pgbouncer:6432/leaderboard
+      PRIMARY_DSN: postgresql://leaderboard:leaderboard_dev@primary:5432/leaderboard
+      REDIS_URL: redis://redis:6379/0
+      KAFKA_BOOTSTRAP: kafka:9092
+      REDIS_READS: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:50051:50051"
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
+      pgbouncer:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+    restart: unless-stopped
+
+  outbox-relay:
+    build: .
+    command: ["python", "outbox_relay.py"]
+    environment: *api_env
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
+      kafka-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  rank-worker:
+    build: .
+    command: ["python", "rank_worker.py"]
+    environment: *api_env
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  partition-keeper:
+    build: .
+    command: ["python", "partition_maintenance.py", "--loop"]
+    environment: *api_env
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
 volumes:
   primary_data:
   replica_data:
+  redis_data:
+  kafka_data:

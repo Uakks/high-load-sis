@@ -1,5 +1,7 @@
 # How SIS #2 and SIS #3 are integrated
 
+This describes the SIS #3 implementation. The [SIS #4 report](SIS4_REPORT.md) covers the Redis and Kafka integration.
+
 **Only one leaderboard exists.** `server.py` no longer contains an in-memory `scores` or `submissions` dictionary. All three API operations use `db.py`, and `db.py` queries the same `player_scores` table used in SIS #3.
 
 | What player does | gRPC method | REST endpoint | Shared PostgreSQL SQL |

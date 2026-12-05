@@ -1,0 +1,137 @@
+{
+  "run_id": "824be0a6b7",
+  "label": "k8s_tuned_target",
+  "url": "http://leaderboard-api:8000",
+  "started_at_utc": "2026-12-05T02:39:06.210+00:00",
+  "configured_duration_seconds": 60.006,
+  "actual_elapsed_seconds": 60.181,
+  "target_write_rps": 5000,
+  "target_read_rps": 2000,
+  "max_inflight": 224,
+  "players": 400,
+  "offered_requests": {
+    "write": 300000,
+    "top": 60000,
+    "rank": 60000
+  },
+  "issued_requests": {
+    "write": 56347,
+    "top": 11321,
+    "rank": 11648
+  },
+  "dropped_due_to_backpressure": {
+    "write": 168684,
+    "top": 33685,
+    "rank": 33352
+  },
+  "dropped_due_to_scheduler": {
+    "write": 74969,
+    "top": 14994,
+    "rank": 15000
+  },
+  "completed_requests": 79316,
+  "achieved_success_rps": 1317.96,
+  "operations": {
+    "write": {
+      "completed": 56347,
+      "successful": 56347,
+      "failed": 0,
+      "success_rps": 936.29,
+      "error_rate": 0.0,
+      "p50_ms": 110.702,
+      "p95_ms": 461.366,
+      "p99_ms": 802.183,
+      "status_codes": {
+        "200": 56347
+      }
+    },
+    "top": {
+      "completed": 11321,
+      "successful": 11321,
+      "failed": 0,
+      "success_rps": 188.12,
+      "error_rate": 0.0,
+      "p50_ms": 108.09,
+      "p95_ms": 467.496,
+      "p99_ms": 766.22,
+      "status_codes": {
+        "200": 11321
+      }
+    },
+    "rank": {
+      "completed": 11648,
+      "successful": 11648,
+      "failed": 0,
+      "success_rps": 193.55,
+      "error_rate": 0.0,
+      "p50_ms": 106.304,
+      "p95_ms": 452.157,
+      "p99_ms": 790.895,
+      "status_codes": {
+        "200": 11648
+      }
+    }
+  },
+  "all_success_latency": {
+    "p50_ms": 109.603,
+    "p95_ms": 460.622,
+    "p99_ms": 794.832
+  },
+  "worker_start_skew_seconds": 0.006,
+  "overlapping_offer_seconds": 59.994,
+  "workers": [
+    {
+      "run_id": "0bfcfe02ce",
+      "label": "k8s_tuned_worker_1",
+      "started_at_utc": "2026-12-05T02:39:06.216+00:00",
+      "configured_duration_seconds": 60,
+      "actual_elapsed_seconds": 60.175,
+      "max_inflight": 56,
+      "players": 100,
+      "target_write_rps": 1250,
+      "target_read_rps": 500,
+      "timeout_seconds": 1.5,
+      "post_seed_wait_seconds": 2
+    },
+    {
+      "run_id": "b83b0c02cb",
+      "label": "k8s_tuned_worker_2",
+      "started_at_utc": "2026-12-05T02:39:06.213+00:00",
+      "configured_duration_seconds": 60,
+      "actual_elapsed_seconds": 60.138,
+      "max_inflight": 56,
+      "players": 100,
+      "target_write_rps": 1250,
+      "target_read_rps": 500,
+      "timeout_seconds": 1.5,
+      "post_seed_wait_seconds": 2
+    },
+    {
+      "run_id": "1c41d23436",
+      "label": "k8s_tuned_worker_3",
+      "started_at_utc": "2026-12-05T02:39:06.210+00:00",
+      "configured_duration_seconds": 60,
+      "actual_elapsed_seconds": 60.114,
+      "max_inflight": 56,
+      "players": 100,
+      "target_write_rps": 1250,
+      "target_read_rps": 500,
+      "timeout_seconds": 1.5,
+      "post_seed_wait_seconds": 2
+    },
+    {
+      "run_id": "d135f92ab5",
+      "label": "k8s_tuned_worker_4",
+      "started_at_utc": "2026-12-05T02:39:06.214+00:00",
+      "configured_duration_seconds": 60,
+      "actual_elapsed_seconds": 60.071,
+      "max_inflight": 56,
+      "players": 100,
+      "target_write_rps": 1250,
+      "target_read_rps": 500,
+      "timeout_seconds": 1.5,
+      "post_seed_wait_seconds": 2
+    }
+  ],
+  "note": "Aggregate counts and success percentiles use worker CSV samples. Throughput covers the earliest worker start to the last completion."
+}

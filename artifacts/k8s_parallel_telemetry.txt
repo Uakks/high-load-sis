@@ -1,0 +1,249 @@
+2026-12-05T02:39:02Z
+CPU_PERCENT   CURRENT   DESIRED
+29            2         2
+READY   DESIRED
+2       2
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    110m         372Mi
+leaderboard-api-6ff54bf758-7vddn           44m          35Mi
+leaderboard-api-6ff54bf758-wwzfh           77m          34Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   10m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   4m           28Mi
+postgres-0                                 63m          49Mi
+redis-0                                    8m           10Mi
+sis4-load                                  227m         24Mi
+0|18532
+2026-12-05T02:39:10Z
+CPU_PERCENT   CURRENT   DESIRED
+29            2         2
+READY   DESIRED
+2       2
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    110m         372Mi
+leaderboard-api-6ff54bf758-7vddn           44m          35Mi
+leaderboard-api-6ff54bf758-wwzfh           77m          34Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   10m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   4m           28Mi
+postgres-0                                 63m          49Mi
+redis-0                                    8m           10Mi
+sis4-load                                  227m         24Mi
+75|21707
+Running||1
+2026-12-05T02:39:17Z
+CPU_PERCENT   CURRENT   DESIRED
+32            2         2
+READY   DESIRED
+2       2
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    149m         439Mi
+leaderboard-api-6ff54bf758-7vddn           44m          35Mi
+leaderboard-api-6ff54bf758-wwzfh           53m          35Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   19m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   15m          28Mi
+postgres-0                                 174m         81Mi
+redis-0                                    17m          10Mi
+sis4-load                                  227m         24Mi
+9|28907
+2026-12-05T02:39:25Z
+CPU_PERCENT   CURRENT   DESIRED
+32            2         2
+READY   DESIRED
+2       2
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    149m         439Mi
+leaderboard-api-6ff54bf758-7vddn           44m          35Mi
+leaderboard-api-6ff54bf758-wwzfh           53m          35Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   19m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   15m          28Mi
+postgres-0                                 174m         81Mi
+redis-0                                    17m          10Mi
+sis4-load                                  227m         24Mi
+10|36792
+IO|WalSync|1
+LWLock|WALWrite|1
+2026-12-05T02:39:32Z
+CPU_PERCENT   CURRENT   DESIRED
+155           2         5
+READY   DESIRED
+2       5
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    341m         578Mi
+leaderboard-api-6ff54bf758-7vddn           179m         39Mi
+leaderboard-api-6ff54bf758-wwzfh           288m         40Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   92m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   49m          28Mi
+postgres-0                                 561m         91Mi
+redis-0                                    46m          10Mi
+sis4-load                                  2336m        103Mi
+99|44284
+IO|WalSync|1
+LWLock|WALWrite|1
+Running||1
+2026-12-05T02:39:40Z
+CPU_PERCENT   CURRENT   DESIRED
+155           2         5
+READY   DESIRED
+5       5
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    341m         578Mi
+leaderboard-api-6ff54bf758-7vddn           179m         39Mi
+leaderboard-api-6ff54bf758-wwzfh           288m         40Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   92m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   49m          28Mi
+postgres-0                                 561m         91Mi
+redis-0                                    46m          10Mi
+sis4-load                                  2336m        103Mi
+26|49927
+Running||1
+
+GROUP                TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+leaderboard-redis-v1 score-updates   5          9476            9496            20              rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   4          8737            8764            27              rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   3          7525            7547            22              rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   2          8970            9006            36              rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   1          9269            9286            17              rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   0          8705            8729            24              rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+2026-12-05T02:39:51Z
+CPU_PERCENT   CURRENT   DESIRED
+245           5         6
+READY   DESIRED
+6       6
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    441m         860Mi
+leaderboard-api-6ff54bf758-7vddn           331m         42Mi
+leaderboard-api-6ff54bf758-grpmq           115m         36Mi
+leaderboard-api-6ff54bf758-qqx4v           120m         36Mi
+leaderboard-api-6ff54bf758-wg2gx           121m         35Mi
+leaderboard-api-6ff54bf758-wwzfh           404m         40Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   112m         25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   42m          28Mi
+postgres-0                                 555m         107Mi
+redis-0                                    62m          10Mi
+sis4-load                                  3534m        108Mi
+9|60620
+IO|WalSync|1
+LWLock|BufferContent|1
+Running||1
+2026-12-05T02:39:58Z
+CPU_PERCENT   CURRENT   DESIRED
+245           5         6
+READY   DESIRED
+6       6
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    441m         860Mi
+leaderboard-api-6ff54bf758-7vddn           331m         42Mi
+leaderboard-api-6ff54bf758-grpmq           115m         36Mi
+leaderboard-api-6ff54bf758-qqx4v           120m         36Mi
+leaderboard-api-6ff54bf758-wg2gx           121m         35Mi
+leaderboard-api-6ff54bf758-wwzfh           404m         40Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   112m         25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   42m          28Mi
+postgres-0                                 555m         107Mi
+redis-0                                    62m          10Mi
+sis4-load                                  3534m        108Mi
+21|66067
+IO|WalSync|1
+Running||1
+2026-12-05T02:40:06Z
+CPU_PERCENT   CURRENT   DESIRED
+111           6         6
+READY   DESIRED
+6       6
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    198m         823Mi
+leaderboard-api-6ff54bf758-7vddn           307m         40Mi
+leaderboard-api-6ff54bf758-d4c25           66m          35Mi
+leaderboard-api-6ff54bf758-grpmq           11m          36Mi
+leaderboard-api-6ff54bf758-qqx4v           6m           35Mi
+leaderboard-api-6ff54bf758-wg2gx           121m         35Mi
+leaderboard-api-6ff54bf758-wwzfh           347m         41Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   95m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   36m          28Mi
+postgres-0                                 558m         145Mi
+redis-0                                    50m          10Mi
+sis4-load                                  3366m        112Mi
+0|75279
+2026-12-05T02:40:13Z
+CPU_PERCENT   CURRENT   DESIRED
+111           6         6
+READY   DESIRED
+6       6
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    198m         823Mi
+leaderboard-api-6ff54bf758-7vddn           307m         40Mi
+leaderboard-api-6ff54bf758-d4c25           66m          35Mi
+leaderboard-api-6ff54bf758-grpmq           11m          36Mi
+leaderboard-api-6ff54bf758-qqx4v           6m           35Mi
+leaderboard-api-6ff54bf758-wg2gx           121m         35Mi
+leaderboard-api-6ff54bf758-wwzfh           347m         41Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   95m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   36m          28Mi
+postgres-0                                 558m         145Mi
+redis-0                                    50m          10Mi
+sis4-load                                  3366m        112Mi
+0|75319
+2026-12-05T02:40:14Z
+CPU_PERCENT   CURRENT   DESIRED
+111           6         6
+READY   DESIRED
+6       6
+NAME                                       CPU(cores)   MEMORY(bytes)
+kafka-0                                    198m         823Mi
+leaderboard-api-6ff54bf758-7vddn           307m         40Mi
+leaderboard-api-6ff54bf758-d4c25           66m          35Mi
+leaderboard-api-6ff54bf758-grpmq           11m          36Mi
+leaderboard-api-6ff54bf758-qqx4v           6m           35Mi
+leaderboard-api-6ff54bf758-wg2gx           121m         35Mi
+leaderboard-api-6ff54bf758-wwzfh           347m         41Mi
+leaderboard-outbox-relay-876dc6cf5-9wlqp   95m          25Mi
+leaderboard-rank-worker-58797876f7-gzrl9   36m          28Mi
+postgres-0                                 558m         145Mi
+redis-0                                    50m          10Mi
+sis4-load                                  3366m        112Mi
+0|75319
+
+GROUP                TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+leaderboard-redis-v1 score-updates   5          13730           13730           0               rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   4          12502           12502           0               rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   3          10690           10690           0               rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   2          13186           13186           0               rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   1          13048           13048           0               rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+leaderboard-redis-v1 score-updates   0          12163           12163           0               rdkafka-8faf06c2-ca85-4e02-b7c3-8d08cc6bcc37 /10.244.0.22    rdkafka
+843
+Name:                                                  leaderboard-api-hpa
+Namespace:                                             leaderboard
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Sat, 05 Dec 2026 07:34:02 +0500
+Reference:                                             Deployment/leaderboard-api
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  111% (167m) / 65%
+Min replicas:                                          2
+Max replicas:                                          6
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 180 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       6 current / 6 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas   the desired replica count is more than the maximum replica count
+Events:
+  Type     Reason                        Age                  From                       Message
+  ----     ------                        ----                 ----                       -------
+  Normal   SuccessfulRescale             5m59s                horizontal-pod-autoscaler  New size: 2; reason: Current number of replicas below Spec.MinReplicas
+  Warning  FailedGetResourceMetric       89s (x2 over 4m59s)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  89s (x2 over 4m59s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Normal   SuccessfulRescale             44s                  horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             29s                  horizontal-pod-autoscaler  New size: 6; reason: cpu resource utilization (percentage of request) above target
